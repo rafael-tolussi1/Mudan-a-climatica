@@ -9,6 +9,7 @@
 - random
 - datetime
 - json
+- logging
 
 ## Referências úteis:
 - https://showyourstripes.info/

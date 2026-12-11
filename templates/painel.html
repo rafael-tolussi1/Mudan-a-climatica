@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Meu painel · EcoLife{% endblock %}
+{% block conteudo %}
+<section class="wrap band">
+  <h2>Painel de {{ e.nome }}</h2>
+  <p class="sub">Nível {{ e.nivel.n }} · {{ e.nivel.nome }}</p>
+
+  <div class="stats">
+    <div class="stat"><small>Pontuação total</small><div class="n">{{ e.xp|milhar }} XP</div></div>
+    <div class="stat"><small>Missões concluídas</small><div class="n">{{ e.total_missoes }}</div></div>
+    <div class="stat"><small>Sequência de atividade</small><div class="n">{{ e.sequencia }} {{ 'dia' if e.sequencia == 1 else 'dias' }}</div></div>
+    <div class="stat"><small>Posição no ranking</small><div class="n">{{ e.posicao }}º de {{ e.jogadores }}</div></div>
+  </div>
+
+  <div class="nivel">
+    <div class="big">{{ e.nivel.e }}</div>
+    <div>
+      <h3 style="color:#fff">Nível {{ e.nivel.n }} · {{ e.nivel.nome }}</h3>
+      <div class="pb"><i style="width:{{ e.pct_nivel }}%"></i></div>
+      <small>{% if e.proximo %}{{ e.xp|milhar }} / {{ e.proximo.xp|milhar }} XP · faltam {{ (e.proximo.xp - e.xp)|milhar }} XP para {{ e.proximo.nome }}{% else %}Nível máximo! Você é um Herói Ambiental.{% endif %}</small>
+    </div>
+  </div>
+
+  <div class="dois">
+    <div class="cx">
+      <h3>Desempenho semanal</h3>
+      <p class="sub" style="font-size:14px">XP ganho em cada um dos últimos 7 dias</p>
+      <div class="barras">
+        {% for s in e.semana %}
+        <div class="{{ 'hj' if loop.last }}"><b>{{ s.xp or '' }}</b><i style="height:{{ s.altura }}%"></i>{{ s.rotulo }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="cx">
+      <h3>Minhas conquistas</h3>
+      <p class="sub" style="font-size:14px">{{ e.conquistas|length }} de {{ todas|length }} desbloqueadas</p>
+      <div class="conq">
+        {% for c in todas %}
+        <div class="badge {{ '' if c.id in e.conquistas else 'off' }}"><div class="e">{{ c.e }}</div><b>{{ c.t }}</b><small>{{ c.d }}</small></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="cx" style="margin-top:16px">
+    <h3>Progressão de níveis</h3>
+    <div class="niveis">
+      {% for n in niveis %}
+      <div class="{{ 'at' if n.n == e.nivel.n }}"><div class="e">{{ n.e }}</div><b>{{ n.nome }}</b><small>Nível {{ n.n }} · {{ n.xp|milhar }} XP</small></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <form class="perfil" method="post" action="{{ url_for('mudar_nome') }}">
+    <label for="nome"><b>Seu nome no ranking:</b></label>
+    <input id="nome" name="nome" maxlength="20" required value="{{ e.nome }}">
+    <button class="btn" type="submit">Salvar nome</button>
+  </form>
+  <div class="perfil">
+    <details class="zerar">
+      <summary class="btn ghost">Zerar meu progresso</summary>
+      <div class="conf">
+        <span>Tem certeza? Seu XP, missões e conquistas serão apagados.</span>
+        <form method="post" action="{{ url_for('zerar') }}"><button class="btn" style="background:var(--red)">Sim, zerar tudo</button></form>
+      </div>
+    </details>
+    <form method="post" action="{{ url_for('sair') }}"><button class="btn ghost">Sair da conta</button></form>
+  </div>
+  <p class="aviso">Conectado como @{{ e.usuario }}</p>
+</section>
+{% endblock %}

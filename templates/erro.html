@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Erro {{ codigo }} · EcoLife{% endblock %}
+{% block conteudo %}
+<section class="wrap band">
+  <div class="auth" style="max-width:640px;text-align:center">
+    <div class="n" style="font-size:72px;font-weight:900;color:var(--forest)">{{ codigo }}</div>
+    <h2>{{ titulo }}</h2>
+    <p class="sub">{{ mensagem }}</p>
+    {% if tipo_do_erro %}
+    <div class="expl" style="text-align:left;margin-top:18px">
+      <b>Tipo do erro:</b> <code>{{ tipo_do_erro }}</code><br>
+      <b>Mensagem:</b> <code>{{ detalhe }}</code>
+    </div>
+    {% endif %}
+    <p style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="{{ url_for('inicio') }}" style="display:inline-flex;align-items:center;text-decoration:none">Voltar ao início</a>
+      <a class="btn ghost" href="{{ url_for('ver_erros') }}" style="display:inline-flex;align-items:center;text-decoration:none">Ver erros registrados</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
