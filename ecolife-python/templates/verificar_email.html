@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Verificar e-mail · EcoLife{% endblock %}
+
+{% block conteudo %}
+<section class="wrap band">
+    <div class="auth">
+        <h2>Verifique seu e-mail</h2>
+
+        <p class="sub" style="margin-bottom:16px">
+            Enviamos um código de 6 dígitos para seu e-mail.
+            Digite-o abaixo para confirmar sua conta.
+        </p>
+
+        <form method="post">
+            <label for="codigo">Código de verificação</label>
+
+            <input
+                id="codigo"
+                name="codigo"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                minlength="6"
+                placeholder="000000"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button class="btn" type="submit">
+                Confirmar e-mail
+            </button>
+
+            {% if erro %}
+                <p class="erro" role="alert">{{ erro }}</p>
+            {% endif %}
+        </form>
+
+        <form method="post" action="{{ url_for('reenviar_codigo') }}">
+            <button class="btn" type="submit">
+                Reenviar código por e-mail
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

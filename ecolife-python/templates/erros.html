@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Erros registrados · EcoLife{% endblock %}
+{% block conteudo %}
+<section class="wrap band">
+  <h2>Erros registrados</h2>
+  <p class="sub">Últimas linhas do arquivo <code>erros.log</code>, das mais novas para as mais antigas. O mesmo aparece no terminal onde o site está rodando.</p>
+  {% if linhas %}
+  <pre class="log">{% for l in linhas %}{{ l }}
+{% endfor %}</pre>
+  {% else %}
+  <div class="bonus ok" style="margin-top:18px">Nenhum erro registrado até agora. 🎉</div>
+  {% endif %}
+</section>
+{% endblock %}

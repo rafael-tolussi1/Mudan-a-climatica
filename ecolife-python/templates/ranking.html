@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking · EcoLife{% endblock %}
+{% block conteudo %}
+{% set cores = ['#e3a008', '#9aa7b0', '#c0773b'] %}
+<section class="wrap band" style="text-align:center">
+  <h2>Ranking ambiental</h2>
+  <p class="sub">Mais do que competir: cada ponto é uma atitude real pelo planeta.</p>
+  <div class="abas">
+    <a class="{{ 'on' if tipo == 'semanal' }}" href="{{ url_for('ver_ranking') }}">Semanal</a>
+    <a class="{{ 'on' if tipo == 'geral' }}" href="{{ url_for('ver_ranking', tipo='geral') }}">Geral</a>
+  </div>
+
+  <div class="podio">
+    {% for i in [1, 0, 2] %}{% if podio|length > i %}{% set x = podio[i] %}
+    <div class="pod" style="grid-column:{{ [2, 1, 3][i] }}">
+      <div class="av" style="background:{{ 'var(--forest)' if x.eu else cores[i] }}">{{ x.nome[0]|upper }}</div>
+      <b>{{ x.nome }}{{ ' (você)' if x.eu }}</b><small>{{ x.xp|milhar }} XP</small>
+      <div class="col" style="height:{{ [110, 84, 66][i] }}px;background:{{ cores[i] }}">{{ i + 1 }}</div>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+
+  <div class="rk">
+    {% for x in resto %}
+    <div class="lin {{ 'eu' if x.eu }}"><span class="p">{{ x.pos }}º</span><b>{{ x.nome }}{{ ' (você)' if x.eu }}</b><span>{{ x.xp|milhar }} XP</span></div>
+    {% endfor %}
+  </div>
+  <p class="aviso">{{ 'XP ganho nos últimos 7 dias' if tipo == 'semanal' else 'XP total desde o cadastro' }} · {{ total }} jogador{{ 'es' if total != 1 }}</p>
+</section>
+{% endblock %}

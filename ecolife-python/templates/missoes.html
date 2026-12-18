@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Missões de hoje · EcoLife{% endblock %}
+{% block conteudo %}
+<section class="wrap band">
+  <div class="topo">
+    <div><h2>Missões de hoje</h2><p class="sub">{{ e.data_extenso }}</p></div>
+    <div class="placar">
+      <div class="pill"><div class="n">{{ '+' if e.xp_hoje > 0 }}{{ e.xp_hoje }} XP</div><small>ganhos hoje</small></div>
+      <div class="pill"><div class="n">{{ e.sequencia }}</div><small>dias seguidos</small></div>
+    </div>
+  </div>
+  <div class="prog"><i style="width:{{ e.n_feitas * 100 // e.missoes|length }}%"></i></div>
+  <p class="sub" style="margin:0">{{ e.n_feitas }} de {{ e.missoes|length }} desafios concluídos</p>
+
+  <div class="lista">
+    {% for m in e.missoes %}
+    <form method="post" action="{{ url_for('marcar_missao', missao_id=m.id) }}" id="m-{{ m.id }}">
+      <button class="miss {{ 'feito' if m.feito }}" type="submit" aria-pressed="{{ 'true' if m.feito else 'false' }}" title="{{ 'Desmarcar' if m.feito else 'Marcar como feita' }}">
+        <span class="box"></span>
+        <span class="t"><b>{{ m.t }}</b><small>{{ m.d }}</small></span>
+        <span class="v">+{{ m.xp }} XP</span>
+      </button>
+    </form>
+    {% endfor %}
+  </div>
+
+  <div class="bonus {{ 'ok' if e.dia_completo }}">
+    {% if e.dia_completo %}Dia perfeito! Você ganhou +50 XP de bônus por completar todas as missões.
+    {% else %}Complete as 5 missões para ganhar +50 XP de bônus. Mantenha 7 dias seguidos para ganhar +100 XP.{% endif %}
+  </div>
+  <p class="aviso">Faça as missões na vida real e clique nelas quando cumprir. Clicou errado? É só clicar de novo para desmarcar. As missões são sorteadas entre várias e mudam a cada dia e a cada vez que você entra (até você concluir a primeira).</p>
+</section>
+{% endblock %}
